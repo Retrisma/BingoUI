@@ -22,6 +22,8 @@ namespace Celeste.Mod.BingoUI {
         private static List<string> SeedBerryIDList = new List<string> { "d1:67", "a-10:13", "b-17:10", "e-12:504" };
 
         public static void CreateDisplayEntities() {
+            BingoModule.CurrentLevel.Entities.FindFirst<TotalStrawberriesDisplay>()?.RemoveSelf();
+            BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 0 * 78f, CheckBerries, 0, GFX.Gui["collectables/strawberry"]));
             BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 1 * 78f, CheckWingedBerries, 0, GFX.Game["wings02"]));
             BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 2 * 78f, CheckSeedBerries, 0, GFX.Game["seed00"]));
             BingoModule.CurrentLevel.Add(new TotalCollectableDisplay(96f + 3 * 78f, CheckCassettes, 1, GFX.Gui["collectables/cassette"]));
@@ -40,6 +42,11 @@ namespace Celeste.Mod.BingoUI {
             foreach (var entity in entities) {
                 BingoModule.CurrentLevel.Remove(entity);
             }
+            BingoModule.CurrentLevel.Add(BingoModule.CurrentLevel.strawberriesDisplay);
+        }
+
+        private static int CheckBerries() {
+            return SaveData.Instance.TotalStrawberries;
         }
 
         private static int CheckWingedBerries() {

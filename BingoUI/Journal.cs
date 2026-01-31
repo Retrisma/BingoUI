@@ -36,19 +36,8 @@ namespace Celeste.Mod.BingoUI {
                         int num = CountBinoculars(areaStats.ID_Safe, j);
                         bool flag2 = num > 0;
                         if (flag2) {
-                            foreach (EntityData entityData in AreaData.Areas[areaStats.ID_Safe].Mode[j].MapData.Goldenberries) {
-                                EntityID item = new EntityID(entityData.Level.Name, entityData.ID);
-                                bool flag3 = areaStats.Modes[j].Strawberries.Contains(item);
-                                if (flag3) {
-                                    num = 0;
-                                }
-                            }
-
                             row.Add(new OuiJournalPage.TextCell(Dialog.Deaths(num), this.TextJustify, 0.5f, this.TextColor, 0f, false));
                             array2[j] += num;
-
-
-
                         } else {
                             row.Add(new OuiJournalPage.IconCell("dot", 0f));
                             array[j] = false;

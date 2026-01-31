@@ -26,6 +26,7 @@ namespace Celeste.Mod.BingoUI {
             Variants.Load();
             ExtraCounters.Load();
             CustomProgression.Load();
+            UnCollect.Load();
 
             On.Celeste.Level.LoadLevel += LoadLevel;
             On.Celeste.Level.UnloadLevel += UnloadLevel;
@@ -41,6 +42,7 @@ namespace Celeste.Mod.BingoUI {
             Variants.Unload();
             ExtraCounters.Unload();
             CustomProgression.Unload();
+            UnCollect.Unload();
 
             On.Celeste.Level.LoadLevel -= LoadLevel;
             On.Celeste.Level.UnloadLevel -= UnloadLevel;

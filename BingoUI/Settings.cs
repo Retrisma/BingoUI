@@ -38,5 +38,7 @@
 
         [SettingRange(0, 23)]
         public int CoreCHearts { get; set; } = 23;
+
+        public bool UnCollect { get; set; } = false;
     }
 }

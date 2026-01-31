@@ -33,13 +33,13 @@ namespace Celeste.Mod.BingoUI {
 
         public override void Update() {
             base.Update();
-            bool flag = check() > collectables.Amount && strawberriesUpdateTimer <= 0f;
+            bool flag = check() != collectables.Amount && strawberriesUpdateTimer <= 0f;
             //flag = SaveData.Instance.TotalStrawberries_Safe >= 5;
             if (flag) {
                 strawberriesUpdateTimer = 0.4f;
             }
             Level level = base.Scene as Level;
-            bool flag2 = check() > collectables.Amount || strawberriesUpdateTimer > 0f || strawberriesWaitTimer > 0f || (level.Paused && level.PauseMainMenuOpen);
+            bool flag2 = check() != collectables.Amount || strawberriesUpdateTimer > 0f || strawberriesWaitTimer > 0f || (level.Paused && level.PauseMainMenuOpen);
             if (flag2) {
                 DrawLerp = Calc.Approach(DrawLerp, 1f, 1.2f * Engine.RawDeltaTime);
             } else {
@@ -54,14 +54,18 @@ namespace Celeste.Mod.BingoUI {
                 strawberriesUpdateTimer -= Engine.RawDeltaTime;
                 bool flag5 = strawberriesUpdateTimer <= 0f;
                 if (flag5) {
-                    bool flag6 = collectables.Amount < check();
+                    bool flag6 = collectables.Amount != check();
                     if (flag6) {
                         CollectableCounter collectablesCounter = collectables;
                         int amount = collectablesCounter.Amount;
-                        collectablesCounter.Amount = amount + 1;
+                        if (check() > collectablesCounter.Amount) {
+                            collectablesCounter.Amount = amount + 1;
+                        } else {
+                            collectablesCounter.Amount = amount - 1;
+                        }
                     }
                     strawberriesWaitTimer = 2f;
-                    bool flag7 = collectables.Amount < check();
+                    bool flag7 = collectables.Amount != check();
                     if (flag7) {
                         strawberriesUpdateTimer = 0.3f;
                     }

@@ -14,28 +14,24 @@ namespace Celeste.Mod.BingoUI {
         public List<int> EnteredAreas = new List<int>(); //need to implement filling this
     }
 
-    public class Binoculars {
+    public struct Binoculars {
         public int areaID;
         public int areaMode;
+        public string level;
         public Vector2 pos;
 
-        public Binoculars() {
-        }
-
-        public Binoculars(AreaKey lv, Vector2 myPos) {
+        public Binoculars(AreaKey lv, string levelname, Vector2 myPos) {
             areaID = lv.ID;
             areaMode = (int)lv.Mode;
             pos = myPos;
+            level = levelname;
         }
     }
 
-    public class Keys {
+    public struct Keys {
         public int areaID;
         public int areaMode;
         public EntityID entity;
-
-        public Keys() {
-        }
 
         public Keys(AreaKey lv, EntityID entity) {
             areaID = lv.ID;

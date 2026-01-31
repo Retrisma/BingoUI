@@ -22,6 +22,7 @@ namespace Celeste.Mod.BingoUI {
         private static EventInstance BinoHud(On.Celeste.Audio.orig_Play_string_Vector2 orig, string path, Vector2 position) {
             var binos = BingoModule.SaveData.BinocularsList;
             var area = BingoModule.CurrentLevel.Session.Area;
+            var level = Celeste.Instance.AutoSplitterInfo.Level;
 
             if (path == "event:/game/general/lookout_use") {
                 bool matchFound = false;
@@ -32,7 +33,9 @@ namespace Celeste.Mod.BingoUI {
                     }
                 }
                 if (!matchFound) {
-                    binos.Add(new Binoculars(area, position));
+                    binos.Add(new Binoculars(area, level, position));
+                } else if (BingoModule.Settings.UnCollect) {
+                    binos.Remove(new Binoculars(area, level, position));
                 }
             }
             return orig(path, position);
@@ -69,6 +72,8 @@ namespace Celeste.Mod.BingoUI {
             }
             if (!matchFound) {
                 keys.Add(new Keys(area, self.ID));
+            } else if (BingoModule.Settings.UnCollect) {
+                keys.Remove(new Keys(area, self.ID));
             }
         }
     }
