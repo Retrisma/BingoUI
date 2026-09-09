@@ -106,7 +106,8 @@ namespace Celeste.Mod.BingoUI {
                     return i;
                 }
             }
-            throw new Exception("what in the name of the lord did you do do this poor class");
+            // probably you debugged to something which was not unlocked. don't crash
+            return 0;
         }
 
         private static bool DontAlwaysAdvance(On.Celeste.OuiChapterPanel.orig_IsStart orig, OuiChapterPanel self, Overworld overworld, Overworld.StartMode start) {
